@@ -61,6 +61,7 @@ export function renderProducts(viewState, saved, compareIds) {
           '<button class="round-action ' + (saved.includes(product.id) ? "saved" : "") + '" data-save="' + product.id + '" type="button" aria-label="' + (saved.includes(product.id) ? "Remove " + product.name + " from saved items" : "Save " + product.name) + '">' + (saved.includes(product.id) ? "♥" : "♡") + '</button>' +
           '<button class="round-action ' + (compareIds.includes(product.id) ? "compare-picked" : "") + '" data-compare="' + product.id + '" type="button" aria-label="' + (compareIds.includes(product.id) ? "Remove " + product.name + " from comparison" : "Add " + product.name + " to comparison") + '">⚖</button>' +
         '</div><a class="product-image-link" href="./pages/product.html?id=' + product.id + '" aria-label="View details for ' + product.name + '"><img class="product-image" src="' + product.image + '" alt="' + product.name + '" loading="lazy" decoding="async"></a>' +
+        '<span class="product-quick-peek"><b>QUICK LOOK</b><span>' + product.features + '</span></span>' +
       '</div><h3><a class="product-title-link" href="./pages/product.html?id=' + product.id + '">' + product.name + '</a></h3><div class="rating" aria-label="' + product.rating + ' out of 5 stars">★★★★★ <small>' + product.rating + ' (' + product.reviews.toLocaleString() + ')</small></div>' +
       '<div class="price">' + money(product.price) + (product.old ? '<span class="old">' + money(product.old) + '</span>' : "") + '</div>' +
       '<a class="product-detail-link" href="./pages/product.html?id=' + product.id + '">Explore product details <span aria-hidden="true">→</span></a>' +
@@ -79,4 +80,3 @@ export function comparisonTable(selectedProducts) {
   ];
   return '<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>What matters</th>' + selectedProducts.map(product => "<th>" + product.emoji + " " + product.name + "</th>").join("") + "</tr></thead><tbody>" + rows.map(([label, value]) => "<tr><td>" + label + "</td>" + selectedProducts.map(product => "<td>" + value(product) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
 }
-

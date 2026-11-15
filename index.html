@@ -50,20 +50,33 @@
   </div>
 
   <main class="page-shell">
-    <section class="hero js-reveal" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true">✦</span> SHOP A LITTLE CLOSER TO YOU</p>
-        <h1 id="heroTitle">Find your next<br><span>favorite thing.</span></h1>
-        <p class="hero-description">Discover trending finds, compare what matters, and bring home something you’ll use every day.</p>
-        <div class="hero-actions">
-          <button class="primary-button" id="exploreBtn" type="button">Shop trending now <span aria-hidden="true">→</span></button>
-          <button class="text-button" type="button" data-open-tools="ai">Get a recommendation <span aria-hidden="true">↗</span></button>
+    <section class="hero hero-mosaic js-reveal" aria-labelledby="heroTitle">
+      <div class="hero-feature">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> A LITTLE MORE NOVA, A LOT MORE YOU</p>
+          <h1 id="heroTitle">Find your next<br><span>favorite thing.</span></h1>
+          <p class="hero-description">Start with the things that catch your eye. Compare the details, follow a good find, and see where it takes you.</p>
+          <div class="hero-actions">
+            <button class="primary-button" id="exploreBtn" type="button">Shop trending now <span aria-hidden="true">→</span></button>
+            <button class="text-button" type="button" data-open-tools="ai">Get a recommendation <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="hero-proof"><span class="proof-mark" aria-hidden="true">✓</span> Clear prices. Considered picks. A more useful way to shop.</div>
         </div>
-        <div class="hero-proof"><span class="proof-mark" aria-hidden="true">✓</span> Clear prices. Considered picks. A more useful way to shop.</div>
+        <a class="hero-visual" href="./pages/product.html?id=1" aria-label="Explore Wireless Noise-Canceling Headphones">
+          <img src="./assets/images/hero-studio.svg" alt="A studio arrangement of NOVA headphones, a table lamp, a speaker, and a plant" fetchpriority="high">
+          <span class="hero-image-tag">A CLOSER LOOK · SAMPLE CATALOG</span>
+          <span class="hero-caption"><span><b>Meet your next everyday listen.</b><small>Wireless Noise-Canceling Headphones</small></span><span class="hero-arrow" aria-hidden="true">↗</span></span>
+        </a>
       </div>
-      <div class="hero-visual">
-        <img src="./assets/images/hero-studio.svg" alt="A studio arrangement of NOVA headphones, a table lamp, a speaker, and a plant" fetchpriority="high">
-        <div class="hero-caption"><span>THE NOVA EDIT</span><span>Good things, found together.</span></div>
+      <div class="hero-sidecards" aria-label="More from the NOVA edit">
+        <a class="hero-side-card hero-side-fashion" href="./pages/product.html?id=3">
+          <img src="./assets/images/sneakers.svg" alt="Sample illustration of canvas everyday sneakers" loading="lazy">
+          <span class="hero-side-copy"><small>ON THE MOVE</small><b>Good days start out there.</b><em>See the everyday sneakers <span aria-hidden="true">→</span></em></span>
+        </a>
+        <a class="hero-side-card hero-side-home" href="./pages/product.html?id=2">
+          <img src="./assets/images/lamp.svg" alt="Sample illustration of a ceramic table lamp" loading="lazy">
+          <span class="hero-side-copy"><small>HOME, A LITTLE CLOSER</small><b>Make room for a softer glow.</b><em>Meet the ceramic table lamp <span aria-hidden="true">→</span></em></span>
+        </a>
       </div>
     </section>
 
@@ -71,6 +84,11 @@
       <div><span class="benefit-icon" aria-hidden="true">↗</span><span><b>Discover with purpose</b><small>Start with what you need</small></span></div>
       <div><span class="benefit-icon" aria-hidden="true">≋</span><span><b>Compare with clarity</b><small>See the details side by side</small></span></div>
       <div><span class="benefit-icon" aria-hidden="true">♡</span><span><b>Keep the good finds</b><small>Save what you want to revisit</small></span></div>
+    </section>
+
+    <section class="categories-section js-reveal" id="categoriesSection" aria-labelledby="categoriesTitle">
+      <div class="section-head"><div><p class="section-kicker">FIND YOUR WAY IN</p><h2 id="categoriesTitle">Shop by what you’re into.</h2><p>Pick a category and see where it leads.</p></div><a class="text-button category-explore-link" href="#productsSection">Browse all finds <span aria-hidden="true">→</span></a></div>
+      <div class="categories" id="categories"></div>
     </section>
 
     <section class="products-section js-reveal" id="productsSection" aria-labelledby="productHeading">
@@ -88,16 +106,16 @@
 
     <section class="picked-section js-reveal" id="pickedForYou" aria-labelledby="pickedTitle">
       <div class="picked-copy">
-        <p class="section-kicker">A GOOD PLACE TO BEGIN</p>
-        <h2 id="pickedTitle">Picked for you.<br>Ready when you are.</h2>
-        <p>Explore a few favorites from the sample catalog. NOVA AI can narrow the list by your budget, without asking for a taste profile.</p>
+        <p class="section-kicker">A FEW GOOD PLACES TO START</p>
+        <h2 id="pickedTitle">Because you might like this.</h2>
+        <p>Three useful finds from the sample catalog. NOVA’s guide can help you make a shortlist around a budget you choose.</p>
         <button class="secondary-button" type="button" data-open-tools="ai">Build a shortlist <span aria-hidden="true">→</span></button>
-        <small class="sample-note">Suggestions use the local demo catalog.</small>
+        <small class="sample-note">These are sample picks, not a personal recommendation.</small>
       </div>
       <div class="picked-gallery" aria-label="A few sample catalog picks">
-        <button class="picked-item picked-item-large" type="button" data-category="Electronics"><img src="./assets/images/headphones.svg" alt="" loading="lazy"><span><b>For your everyday</b><small>Audio worth a closer look</small></span></button>
-        <button class="picked-item" type="button" data-category="Home"><img src="./assets/images/lamp.svg" alt="" loading="lazy"><span><b>For your space</b><small>Small details, big mood</small></span></button>
-        <button class="picked-item" type="button" data-category="Books"><img src="./assets/images/book.svg" alt="" loading="lazy"><span><b>For a new idea</b><small>Something to take with you</small></span></button>
+        <a class="picked-item picked-item-large" href="./pages/product.html?id=1"><img src="./assets/images/headphones.svg" alt="" loading="lazy"><span><small>EVERYDAY LISTENING</small><b>Wireless Headphones</b><em>$89.99 · Explore the details <i aria-hidden="true">→</i></em></span></a>
+        <a class="picked-item" href="./pages/product.html?id=2"><img src="./assets/images/lamp.svg" alt="" loading="lazy"><span><small>FOR YOUR SPACE</small><b>Ceramic Table Lamp</b><em>$42.50 · Take a closer look <i aria-hidden="true">→</i></em></span></a>
+        <a class="picked-item" href="./pages/product.html?id=7"><img src="./assets/images/book.svg" alt="" loading="lazy"><span><small>FOR A NEW IDEA</small><b>The Art of Small Habits</b><em>$16.50 · See what stands out <i aria-hidden="true">→</i></em></span></a>
       </div>
     </section>
 
@@ -126,11 +144,6 @@
         <article class="discovery-card"><img src="./assets/images/robot-kit.svg" alt="A creative build-it robot kit in a clean studio illustration" loading="lazy"><div class="discovery-caption"><span>PLAY & MAKE</span><h3>Good ideas start somewhere.</h3><button type="button" data-category="Toys">Explore gaming & toys <span aria-hidden="true">→</span></button></div></article>
       </div>
       <p class="sample-note discovery-note">Product video and customer demo uploads are not connected in this version; these are original sample illustrations.</p>
-    </section>
-
-    <section class="categories-section js-reveal" id="categoriesSection" aria-labelledby="categoriesTitle">
-      <div class="section-head"><div><p class="section-kicker">FIND YOUR WAY IN</p><h2 id="categoriesTitle">Shop by what you’re into.</h2><p>Pick a category and keep exploring.</p></div></div>
-      <div class="categories" id="categories"></div>
     </section>
 
     <section class="trust-section js-reveal" id="trustSection" aria-labelledby="trustTitle">
@@ -193,4 +206,3 @@
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
-
