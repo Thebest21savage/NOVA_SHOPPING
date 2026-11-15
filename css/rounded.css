@@ -1,0 +1,66 @@
+:root {
+  --corner-feature: 28px;
+  --corner-card: 20px;
+  --corner-control: 12px;
+  --corner-small: 9px;
+  --corner-pill: 999px;
+}
+
+/* Shared storefront surfaces */
+.search { border-radius: var(--corner-pill); }
+.search button, .primary-button, .secondary-button, .add, .checkout, .mobile-tools { border-radius: var(--corner-pill); }
+.text-button { border-radius: var(--corner-pill); padding-right: 12px; padding-left: 12px; }
+.text-button:hover, .text-button:focus-visible { background: #f4f0f8; }
+.categories-button, .nova-ai-link, .head-actions button { border-radius: var(--corner-control); }
+.categories-button:hover, .nova-ai-link:hover, .head-actions button:hover { background: #f7f4fa; }
+.hero-feature { border-radius: var(--corner-feature); }
+.hero-side-card { border-radius: 22px; }
+.hero-image-tag, .result-pill, .tag, .deal-tag, .example-badge { border-radius: var(--corner-pill); }
+.benefit-strip { border: 1px solid var(--line); border-radius: var(--corner-card); background: #fbfafd; }
+.toolbar select { border-radius: var(--corner-pill); }
+.chip { border-radius: var(--corner-pill); }
+
+/* Discovery cards */
+.product { border-radius: var(--corner-card); }
+.product-art { border-radius: 15px; }
+.product-quick-peek { border-radius: var(--corner-control); }
+.picked-section, .trust-section { border-radius: 26px; }
+.picked-item { border-radius: 16px; }
+.comparison-example { border-radius: var(--corner-card); }
+.discovery-card { border-radius: 24px; }
+.category { border-radius: 17px; }
+.category img { border-radius: 12px; }
+.deal-card { border-radius: 22px; }
+
+/* Drawers and dialogs */
+.tool-icon { border-radius: var(--corner-small); }
+.tools-tab { border-radius: 16px 0 0 16px; }
+.tools-panel, .drawer { border-radius: 24px 0 0 24px; }
+.modal-card { border-radius: 22px; }
+.modal-card input { border-radius: var(--corner-control); }
+.toast { border-radius: 14px; }
+
+/* Product detail surfaces */
+.gallery-main, .video-modal-art { border-radius: 24px; }
+.gallery-label, .gallery-thumb .thumb-art, .gallery-caption { border-radius: var(--corner-control); }
+.nova-snapshot { border-radius: 16px; }
+.option-choice { border-radius: var(--corner-small); }
+.secondary-action, .alert-input-wrap { border-radius: var(--corner-pill); }
+.match-panel, .before-panel, .watch-section, .review-summary, .review-card,
+.alternative-card, .spec-explainer, .full-specs, .price-current, .buying-options,
+.accessory-card { border-radius: var(--corner-card); }
+.fit-grid { overflow: hidden; border-radius: 16px; }
+.match-priorities span, .alternative-purpose, .video-type { border-radius: var(--corner-pill); }
+.video-card { overflow: hidden; border-radius: 17px; }
+.review-tools label input, .review-tools label select { border-radius: var(--corner-control); }
+.no-reviews, .recent-empty { border-radius: var(--corner-control); }
+.alternative-image, .accessory-image { overflow: hidden; }
+.related-tile > a > img { border-radius: 15px; }
+.video-modal-card .video-modal-art { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .hero-feature { border-radius: 23px; }
+  .hero-side-card { border-radius: 17px; }
+  .picked-section, .trust-section { border-radius: 21px; }
+  .tools-panel, .drawer { border-radius: 20px 0 0 20px; }
+}
