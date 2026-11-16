@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Describe what matters and explore considered product matches from NOVA’s sample catalog.">
+  <title>NOVA AI Shopping — NOVA Shopping</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rounded.css">
+  <link rel="stylesheet" href="../css/ai.css">
+</head>
+<body class="nova-ai-page">
+  <div class="announcement"><span aria-hidden="true">✦</span> A more thoughtful way to explore <span aria-hidden="true">✦</span></div>
+  <header class="header"><div class="header-shell">
+    <a class="brand" href="../index.html" aria-label="NOVA Shopping home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-word">NOVA<span>✦</span></span></a>
+    <a class="categories-button" href="../index.html#categoriesSection">Shop</a>
+    <form class="search" action="../index.html" role="search"><span class="search-icon" aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search NOVA’s catalog" aria-label="Search NOVA’s catalog"><button type="submit">Search</button></form>
+    <a class="nova-ai-link" href="./discover.html"><span class="ai-spark" aria-hidden="true">✦</span><span>Discover</span></a>
+    <div class="ai-head-actions"><a href="../index.html?account=1" aria-label="Open NOVA account">Profile</a><a href="../index.html?cart=1" aria-label="Open shopping cart">Cart</a></div>
+  </div></header>
+  <div class="nav-wrap"><nav class="nav" aria-label="NOVA pages"><a href="../index.html">Home</a><a href="../index.html#newArrivals">New arrivals</a><a href="./discover.html">Discover</a><a class="active" href="./ai.html" aria-current="page">NOVA AI</a></nav></div>
+
+  <main class="ai-shell">
+    <nav class="ai-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">NOVA AI</span></nav>
+    <section class="ai-intro" aria-labelledby="aiTitle">
+      <div><p class="section-kicker">YOUR SHOPPING, WITH A LITTLE MORE THOUGHT</p><h1 id="aiTitle">Tell us what<br><em>good looks like.</em></h1><p>Describe what you’re shopping for, what matters most, or the price you want to stay under. NOVA will show the catalog details behind each suggestion.</p></div>
+      <aside class="ai-promise"><span aria-hidden="true">✦</span><b>Clear suggestions.</b><small>Matches come from NOVA’s listed sample products. Prices, ratings, and reviews are sample data.</small></aside>
+    </section>
+    <section class="ai-workspace" aria-label="NOVA shopping assistant">
+      <form class="ai-prompt-card" id="aiPromptForm">
+        <label for="aiPrompt">What are you looking for?</label>
+        <div class="ai-prompt-wrap"><textarea id="aiPrompt" rows="3" maxlength="500" required placeholder="For example: a highly rated home item under $45…"></textarea><button class="primary-button" type="submit">Find my match <span aria-hidden="true">→</span></button></div>
+        <div class="ai-example-row" aria-label="Try an example"><span>Try:</span><button type="button" data-prompt="A thoughtful home find under $45">Home under $45</button><button type="button" data-prompt="The best rated skincare pick">Top rated skincare</button><button type="button" data-prompt="Show me something cheaper">Something cheaper</button></div>
+        <details class="ai-refine"><summary>Refine the search</summary><div><label for="aiCategory">Category<select id="aiCategory"><option value="">Any category</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Toys</option><option>Books</option></select></label><label for="aiMaxPrice">Maximum sample price<span><b>$</b><input id="aiMaxPrice" type="number" min="0" step="1" placeholder="Any"></span></label><button id="clearAiFilters" type="button">Clear filters</button></div></details>
+      </form>
+      <section class="ai-conversation" aria-label="Your NOVA shopping conversation"><div class="ai-conversation-heading"><b>Shopping conversation</b><span>Only this session</span></div><div id="aiConversation" class="ai-message-list" role="log" aria-live="polite" aria-relevant="additions text"><p class="ai-conversation-empty">Your questions and NOVA’s replies will appear here as you explore.</p></div></section>
+      <div class="ai-result-head"><div><p class="section-kicker">YOUR SHORTLIST</p><h2 id="resultTitle">A good place to begin.</h2></div><span class="ai-mode" id="aiMode" role="status">CATALOG DEMO</span></div>
+      <div class="ai-answer" id="aiAnswer" aria-live="polite">Try a prompt above to see product matches and the sample catalog details used.</div>
+      <section class="ai-carousel" aria-label="Product recommendations">
+        <button class="carousel-arrow" id="previousPick" type="button" aria-label="Previous recommendation" disabled>←</button>
+        <div class="ai-feature-card" id="aiFeatureCard"><div class="ai-empty-art" aria-hidden="true">✦</div><div class="ai-empty-copy"><b>Your next favorite could be here.</b><span>Share a little about what you need and we’ll bring forward a few ideas.</span></div></div>
+        <button class="carousel-arrow" id="nextPick" type="button" aria-label="Next recommendation" disabled>→</button>
+      </section>
+      <div class="ai-carousel-footer"><div id="carouselDots" class="carousel-dots" aria-label="Recommendation position"></div><span id="carouselCount">No recommendations yet</span></div>
+      <div class="ai-disclosure"><b>How suggestions work</b><p id="modeDisclosure">Catalog demo mode ranks local sample products by their category, price, product details, and sample ratings. It does not use a generative AI provider until one is securely configured.</p></div>
+    </section>
+    <section class="ai-bottom-note"><span>✦</span><p><b>Keep your choice yours.</b> NOVA offers ideas and context; confirm live availability, shipping, seller details, and current pricing before buying.</p></section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Optional local settings. Only the public Supabase URL and anon key belong in config.js. -->
+  <script src="../config.js"></script>
+  <script type="module" src="../js/ai-shopping.js"></script>
+</body>
+</html>
+

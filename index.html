@@ -23,10 +23,11 @@
       <button class="categories-button" id="categoriesBtn" type="button" aria-label="Browse categories"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Categories</span></button>
       <form class="search" id="searchForm" role="search">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <input id="searchInput" placeholder="Search products, ideas, and more" aria-label="Search products">
+        <input id="searchInput" list="searchSuggestions" placeholder="Search products, ideas, and more" aria-label="Search products">
+        <datalist id="searchSuggestions"></datalist>
         <button type="submit">Search</button>
       </form>
-      <button class="nova-ai-link" id="novaAiHeader" data-open-tools="ai" type="button"><span class="ai-spark" aria-hidden="true">✦</span><span>NOVA AI</span></button>
+      <a class="nova-ai-link" id="novaAiHeader" href="./pages/ai.html"><span class="ai-spark" aria-hidden="true">✦</span><span>NOVA AI</span></a>
       <div class="head-actions">
         <button id="ordersNavBtn" type="button" aria-label="View orders"><svg class="action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16l-3.5-2-3.5 2-3.5-2L5 20V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9h7m-7 4h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="label">Orders</span></button>
         <button id="accountBtn" type="button" aria-label="Open profile"><svg class="action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 20c.6-3.6 2.8-5.4 6.5-5.4s5.9 1.8 6.5 5.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="label" id="accountLabel">Profile</span></button>
@@ -37,7 +38,7 @@
   </header>
 
   <div class="nav-wrap">
-    <nav class="nav" aria-label="Shop categories">
+    <nav class="nav" aria-label="Shop and discover">
       <button class="active" data-category="All" type="button">All</button>
       <button data-category="Electronics" type="button">Tech</button>
       <button data-category="Fashion" type="button">Fashion</button>
@@ -46,6 +47,9 @@
       <button data-category="Toys" type="button">Gaming & toys</button>
       <button data-category="Sports" type="button">Sports</button>
       <button data-category="Books" type="button">Books</button>
+      <a href="#newArrivals">New arrivals</a>
+      <a href="./pages/discover.html">Discover</a>
+      <a href="./pages/ai.html">NOVA AI</a>
       <button id="dealsBtn" class="deals-link" type="button">Deals worth seeing</button>
     </nav>
   </div>
@@ -59,7 +63,7 @@
           <p class="hero-description">Start with the things that catch your eye. Compare the details, follow a good find, and see where it takes you.</p>
           <div class="hero-actions">
             <button class="primary-button" id="exploreBtn" type="button">Shop trending now <span aria-hidden="true">→</span></button>
-            <button class="text-button" type="button" data-open-tools="ai">Get a recommendation <span aria-hidden="true">↗</span></button>
+            <a class="text-button" href="./pages/ai.html">Get a recommendation <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-proof"><span class="proof-mark" aria-hidden="true">✓</span> Clear prices. Considered picks. A more useful way to shop.</div>
         </div>
@@ -92,6 +96,11 @@
       <div class="categories" id="categories"></div>
     </section>
 
+    <section class="new-arrival-section js-reveal" id="newArrivals" aria-labelledby="newArrivalsTitle">
+      <div class="section-head"><div><p class="section-kicker">JUST ADDED TO THE SAMPLE EDIT</p><h2 id="newArrivalsTitle">New arrivals.</h2><p>Fresh ideas from NOVA’s sample catalog.</p></div><a class="text-button" href="#productsSection" data-filter-link="New">See new arrivals <span aria-hidden="true">→</span></a></div>
+      <div class="new-arrival-grid" id="newArrivalGrid"></div>
+    </section>
+
     <section class="products-section js-reveal" id="productsSection" aria-labelledby="productHeading">
       <div class="section-head">
         <div><p class="section-kicker">THE NOVA EDIT</p><h2 id="productHeading">Trending on NOVA</h2><p id="productSub">Popular picks from the NOVA sample catalog.</p></div>
@@ -99,10 +108,18 @@
       </div>
       <div class="toolbar" aria-label="Filter and sort products">
         <button class="chip active" data-filter="All" type="button">All picks</button><button class="chip" data-filter="Popular" type="button">Popular</button><button class="chip" data-filter="New" type="button">New arrivals</button><button class="chip" data-filter="Deals" type="button">Price opportunities</button>
+        <label class="toolbar-field">Max price <span><b>$</b><input id="priceMax" type="number" min="0" step="1" inputmode="decimal" placeholder="Any" aria-label="Maximum price"></span></label>
+        <select id="ratingFilter" aria-label="Minimum rating"><option value="0">Any rating</option><option value="4">4 stars &amp; up</option><option value="4.5">4.5 stars &amp; up</option><option value="4.8">4.8 stars &amp; up</option></select>
         <select id="sortSelect" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="rating">Top rated</option></select>
+        <button class="chip" id="clearFiltersBtn" type="button">Clear filters</button>
         <div class="compare-shortcut"><span id="compareStatus">0 of 3 selected</span><button class="chip" id="compareSelectionBtn" type="button" disabled>Compare selected</button></div>
       </div>
       <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="ai-home-banner js-reveal" aria-labelledby="aiHomeTitle">
+      <div class="ai-home-copy"><p class="section-kicker">A BETTER WAY TO NARROW IT DOWN</p><h2 id="aiHomeTitle">Tell NOVA what matters.</h2><p>Describe what you’re looking for. NOVA can search the sample catalog, compare the details, and show its reasoning.</p><div class="ai-home-status"><span aria-hidden="true">●</span> Catalog demo by default · secure provider optional</div><form class="ai-home-prompt" id="aiHomePromptForm"><label class="visually-hidden" for="aiHomePrompt">Describe what you are shopping for</label><input id="aiHomePrompt" maxlength="300" placeholder="A thoughtful home item under $50…"><button type="submit">Ask NOVA <span aria-hidden="true">→</span></button></form><div class="ai-example-links"><a href="./pages/ai.html?q=Headphones%20under%20%24100">Headphones under $100</a><a href="./pages/ai.html?q=Home%20comfort">A small upgrade for home</a></div><a class="primary-button" href="./pages/ai.html">Explore NOVA AI <span aria-hidden="true">→</span></a></div>
+      <div class="ai-home-art"><img src="./assets/images/headphones.svg" alt="Sample illustration of wireless headphones" loading="lazy"><span>START WITH A QUESTION</span></div>
     </section>
 
     <section class="picked-section js-reveal" id="pickedForYou" aria-labelledby="pickedTitle">
@@ -110,7 +127,7 @@
         <p class="section-kicker">A FEW GOOD PLACES TO START</p>
         <h2 id="pickedTitle">Because you might like this.</h2>
         <p>Three useful finds from the sample catalog. NOVA’s guide can help you make a shortlist around a budget you choose.</p>
-        <button class="secondary-button" type="button" data-open-tools="ai">Build a shortlist <span aria-hidden="true">→</span></button>
+        <a class="secondary-button" href="./pages/ai.html">Build a shortlist <span aria-hidden="true">→</span></a>
         <small class="sample-note">These are sample picks, not a personal recommendation.</small>
       </div>
       <div class="picked-gallery" aria-label="A few sample catalog picks">
@@ -133,18 +150,18 @@
         <div class="example-product"><img src="./assets/images/headphones.svg" alt="" loading="lazy"><span><b>Wireless Noise-Canceling Headphones</b><small>Electronics · sample catalog</small></span></div>
         <div class="example-offer best-value"><div class="offer-source"><span class="best-dot">✓</span><span><b>NOVA sample offer</b><small>Delivery included · 3–5 days</small></span></div><div class="offer-total"><strong>$89.99</strong><small>Est. total before tax</small></div><span class="best-label">BEST VALUE</span></div>
         <div class="example-offer"><div class="offer-source"><span class="source-mark">2</span><span><b>Example source</b><small>$4.95 delivery · 5–7 days</small></span></div><div class="offer-total"><strong>$96.44</strong><small>Est. total before tax</small></div></div>
-        <div class="price-history"><div><b>Price history</b><small>Illustrative 30-day trend</small></div><svg viewBox="0 0 210 54" role="img" aria-label="Illustrative price trend moving from 109 dollars to 89 dollars"><path d="M3 44 32 37 58 40 84 23 110 28 139 18 162 25 184 11 207 15" fill="none" stroke="#7358BE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 44 32 37 58 40 84 23 110 28 139 18 162 25 184 11 207 15v35H3z" fill="#EEE9F8"/><circle cx="207" cy="15" r="4" fill="#7358BE"/></svg><span class="history-range">$109 <span>→</span> $89</span></div>
+        <div class="price-history"><div><b>Price history</b><small>Illustrative 30-day trend</small></div><svg viewBox="0 0 210 54" role="img" aria-label="Illustrative price trend moving from 109 dollars to 89 dollars"><path d="M3 44 32 37 58 40 84 23 110 28 139 18 162 25 184 11 207 15" fill="none" stroke="#656565" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 44 32 37 58 40 84 23 110 28 139 18 162 25 184 11 207 15v35H3z" fill="#ebebeb"/><circle cx="207" cy="15" r="4" fill="#656565"/></svg><span class="history-range">$109 <span>→</span> $89</span></div>
       </div>
     </section>
 
     <section class="discovery-section js-reveal" id="productDiscovery" aria-labelledby="discoveryTitle">
-      <div class="section-head"><div><p class="section-kicker">LOOK A LITTLE CLOSER</p><h2 id="discoveryTitle">See it before you buy it.</h2><p>Product spotlights bring the details into focus.</p></div><span class="coming-label">VISUAL PREVIEWS · SAMPLE CATALOG</span></div>
+      <div class="section-head"><div><p class="section-kicker">LOOK A LITTLE CLOSER</p><h2 id="discoveryTitle">See it before you buy it.</h2><p>Product spotlights bring the details into focus.</p></div><a class="text-button" href="./pages/discover.html">Explore NOVA Discover <span aria-hidden="true">→</span></a></div>
       <div class="discovery-grid">
         <article class="discovery-card discovery-featured"><img src="./assets/images/sneakers.svg" alt="Canvas everyday sneakers shown in a clean studio illustration" loading="lazy"><div class="discovery-overlay"><span>ON THE MOVE</span><h3>Everyday, made a little better.</h3><button type="button" data-category="Fashion">Explore fashion <span aria-hidden="true">→</span></button></div></article>
         <article class="discovery-card"><img src="./assets/images/skincare.svg" alt="A daily skincare set in a clean studio illustration" loading="lazy"><div class="discovery-caption"><span>DAILY RITUALS</span><h3>Make room for a little care.</h3><button type="button" data-category="Beauty">Explore beauty <span aria-hidden="true">→</span></button></div></article>
         <article class="discovery-card"><img src="./assets/images/robot-kit.svg" alt="A creative build-it robot kit in a clean studio illustration" loading="lazy"><div class="discovery-caption"><span>PLAY & MAKE</span><h3>Good ideas start somewhere.</h3><button type="button" data-category="Toys">Explore gaming & toys <span aria-hidden="true">→</span></button></div></article>
       </div>
-      <p class="sample-note discovery-note">Product video and customer demo uploads are not connected in this version; these are original sample illustrations.</p>
+      <p class="sample-note discovery-note">These are NOVA editorial sample spotlights, not creator videos. Explore the feed for product-linked catalog stories.</p>
     </section>
 
     <section class="trust-section js-reveal" id="trustSection" aria-labelledby="trustTitle">
@@ -171,10 +188,10 @@
   <footer class="footer" id="aboutNova">
     <div class="footer-main">
       <div class="footer-brand"><a class="brand" href="#top" aria-label="NOVA Shopping home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.7 14.3 9.7 21.3 12l-7 2.3-2.3 7-2.3-7-7-2.3 7-2.3 2.3-7Z" fill="currentColor"/></svg></span><span class="brand-word">NOVA<span>✦</span></span></a><p>Find your next favorite thing.</p></div>
-      <div class="footer-column"><h2>Shop</h2><a href="#productsSection">Trending</a><a href="#categoriesSection">Categories</a><a href="#dealsSection">Curated deals</a></div>
-      <div class="footer-column"><h2>NOVA</h2><a href="#smartComparison">Smart comparison</a><button type="button" data-open-tools="ai">NOVA AI</button><a href="#productDiscovery">Product previews</a></div>
+      <div class="footer-column"><h2>Shop</h2><a href="#productsSection">Trending</a><a href="#newArrivals">New arrivals</a><a href="#categoriesSection">Categories</a><a href="#dealsSection">Curated deals</a></div>
+      <div class="footer-column"><h2>NOVA</h2><a href="#smartComparison">Smart comparison</a><a href="./pages/ai.html">NOVA AI</a><a href="./pages/discover.html">Discover</a></div>
       <div class="footer-column"><h2>Help</h2><a href="#trustSection">Shopping with clarity</a><button type="button" id="ordersFooterBtn">Order history</button><button type="button" data-open-tools="seller">Sell on NOVA</button></div>
-      <div class="footer-column"><h2>Community</h2><button type="button" data-open-tools="lists">Social Shopping</button><button type="button" data-open-tools="rewards">NOVA Rewards</button><a href="#aboutNova">About NOVA</a></div>
+      <div class="footer-column"><h2>Community</h2><a href="./pages/discover.html#following">Following feed</a><button type="button" data-open-tools="rewards">NOVA Rewards</button><a href="#aboutNova">About NOVA</a></div>
     </div>
     <div class="footer-bottom"><span>© 2026 NOVA Shopping · Independent demo storefront</span><span>Thoughtful discovery. Clear choices.</span></div>
   </footer>
@@ -185,11 +202,11 @@
     <aside class="tools-panel" role="dialog" aria-modal="true" aria-labelledby="toolsTitle">
       <div class="tools-head"><div class="tools-head-copy"><p class="section-kicker">YOUR SHOPPING SHORTCUTS</p><h2 id="toolsTitle">Explore NOVA</h2><p>Open a tool to make your next choice feel easier.</p></div><button class="close" id="closeTools" type="button" aria-label="Close NOVA Tools">✕</button></div>
       <div class="tools-list" id="toolsList">
-        <div class="tool-item"><button class="tool-trigger" type="button" data-tool-toggle="ai" aria-expanded="false" aria-controls="tool-ai"><span class="tool-icon">✦</span><span class="tool-label"><b>NOVA AI</b><small>Personalized ideas for you</small></span><span class="tool-chevron" aria-hidden="true">⌄</span></button><div class="tool-panel" id="tool-ai" aria-hidden="true"><div class="tool-panel-inner"><p>Find products based on what you need and the budget you have in mind. The current guide uses NOVA’s sample catalog.</p><button class="tool-cta" id="aiBtn" type="button">Find products for my budget</button></div></div></div>
+        <div class="tool-item"><button class="tool-trigger" type="button" data-tool-toggle="ai" aria-expanded="false" aria-controls="tool-ai"><span class="tool-icon">✦</span><span class="tool-label"><b>NOVA AI</b><small>Find a considered match</small></span><span class="tool-chevron" aria-hidden="true">⌄</span></button><div class="tool-panel" id="tool-ai" aria-hidden="true"><div class="tool-panel-inner"><p>Describe what matters. Catalog demo mode ranks NOVA’s sample products; a secure provider is optional.</p><a class="tool-cta" href="./pages/ai.html">Open NOVA AI</a></div></div></div>
         <div class="tool-item"><button class="tool-trigger" type="button" data-tool-toggle="compare" aria-expanded="false" aria-controls="tool-compare"><span class="tool-icon">≋</span><span class="tool-label"><b>Compare</b><small>See your shortlist side by side</small></span><span class="tool-chevron" aria-hidden="true">⌄</span></button><div class="tool-panel" id="tool-compare" aria-hidden="true"><div class="tool-panel-inner"><p>Choose up to three products with the balance icon on each card, then compare price, rating, catalog highlights, delivery, and value context.</p><button class="tool-cta" id="compareBtn" type="button">Compare selected products</button></div></div></div>
         <div class="tool-item"><button class="tool-trigger" type="button" data-tool-toggle="price" aria-expanded="false" aria-controls="tool-price"><span class="tool-icon">↓</span><span class="tool-label"><b>Price Watch</b><small>Keep an eye on a better price</small></span><span class="tool-chevron" aria-hidden="true">⌄</span></button><div class="tool-panel" id="tool-price" aria-hidden="true"><div class="tool-panel-inner"><p>Save a product first, then choose a target price. Automatic drop notifications need a separate monitoring service.</p><button class="tool-cta" id="priceWatchBtn" type="button">Set a target price</button></div></div></div>
         <div class="tool-item"><button class="tool-trigger" type="button" data-tool-toggle="rewards" aria-expanded="false" aria-controls="tool-rewards"><span class="tool-icon">✧</span><span class="tool-label"><b>NOVA Rewards</b><small>Your shopping benefits</small></span><span class="tool-chevron" aria-hidden="true">⌄</span></button><div class="tool-panel" id="tool-rewards" aria-hidden="true"><div class="tool-panel-inner"><p>See points already recorded to your account. Reward earning and redemption are not active yet.</p><button class="tool-cta" id="rewardsBtn" type="button">View my rewards</button></div></div></div>
-        <div class="tool-item"><button class="tool-trigger" type="button" data-tool-toggle="lists" aria-expanded="false" aria-controls="tool-lists"><span class="tool-icon">◎</span><span class="tool-label"><b>Social Shopping</b><small>Plan a find with your people</small></span><span class="tool-chevron" aria-hidden="true">⌄</span></button><div class="tool-panel" id="tool-lists" aria-hidden="true"><div class="tool-panel-inner"><p>Shared lists and group voting are part of NOVA’s roadmap. Your saved items are ready to revisit.</p><button class="tool-cta" id="listsBtn" type="button">Open Social Shopping</button></div></div></div>
+        <div class="tool-item"><button class="tool-trigger" type="button" data-tool-toggle="lists" aria-expanded="false" aria-controls="tool-lists"><span class="tool-icon">◎</span><span class="tool-label"><b>Social Shopping</b><small>Browse product-linked stories</small></span><span class="tool-chevron" aria-hidden="true">⌄</span></button><div class="tool-panel" id="tool-lists" aria-hidden="true"><div class="tool-panel-inner"><p>Explore NOVA’s editorial sample feed. Following, likes, and comments are stored only in this browser.</p><a class="tool-cta" href="./pages/discover.html">Open NOVA Discover</a></div></div></div>
         <div class="tool-item"><button class="tool-trigger" type="button" data-tool-toggle="seller" aria-expanded="false" aria-controls="tool-seller"><span class="tool-icon">↗</span><span class="tool-label"><b>Sell on NOVA</b><small>Bring your shop to NOVA</small></span><span class="tool-chevron" aria-hidden="true">⌄</span></button><div class="tool-panel" id="tool-seller" aria-hidden="true"><div class="tool-panel-inner"><p>Check a seller application linked to your account. Storefronts and payouts are not enabled yet.</p><button class="tool-cta" id="sellerBtn" type="button">Seller information</button></div></div></div>
       </div>
       <p class="tools-footnote">Some tools use NOVA’s sample catalog. We’ll identify features that need a connected service.</p>
@@ -198,6 +215,8 @@
 
   <div class="overlay" id="cartOverlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><h2 id="cartTitle">Your cart</h2><button class="close" id="closeCart" type="button" aria-label="Close cart">✕</button></div><div id="cartItems"></div><div class="total"><span>Subtotal</span><span id="cartTotal">$0.00</span></div><p class="checkout-note">Secure Stripe-hosted checkout. Payments activate after backend setup.</p><button class="checkout" id="checkoutBtn" type="button">Continue to secure checkout →</button></aside></div>
   <div class="modal" id="accountModal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="drawer-head"><h2 id="authTitle">Welcome to NOVA</h2><button class="close" id="closeAccount" type="button" aria-label="Close account">✕</button></div><p id="authMessage">Sign in or create your NOVA customer account.</p><label>Email address<input type="email" id="emailInput" autocomplete="email" placeholder="you@example.com"></label><label>Password<input type="password" id="passwordInput" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label><button class="checkout" id="signInBtn" type="button">Sign in</button><button class="chip" id="signUpBtn" type="button">Create account</button><button class="chip" id="signOutBtn" type="button">Sign out</button><div id="accountDetails" class="account-details"></div></div></div>
+  <div class="modal" id="priceWatchModal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="priceWatchTitle"><div class="drawer-head"><h2 id="priceWatchTitle">Keep an eye on a price</h2><button class="close" id="closePriceWatch" type="button" aria-label="Close price watch">✕</button></div><p>Choose one of your saved sample products and a target.</p><form id="priceWatchForm"><label for="priceWatchProduct">Saved product</label><select id="priceWatchProduct" required></select><label for="priceWatchAmount">Target price</label><div class="alert-input-wrap"><span>$</span><input id="priceWatchAmount" type="number" min="0.01" step="0.01" required></div><p class="section-disclosure">The target can be saved on this device or to your connected account. Automatic monitoring and alerts are not active.</p><button class="checkout" type="submit">Save target</button></form></div></div>
+  <div class="modal" id="sellerModal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sellerTitle"><div class="drawer-head"><h2 id="sellerTitle">Apply to sell on NOVA</h2><button class="close" id="closeSeller" type="button" aria-label="Close seller application">✕</button></div><p>Applications are saved to the connected Supabase project. Seller storefronts and payouts are not enabled yet.</p><form id="sellerApplicationForm"><label for="sellerStoreName">Shop name</label><input id="sellerStoreName" name="store_name" maxlength="80" required><label for="sellerDescription">What will your shop offer?</label><textarea id="sellerDescription" name="description" maxlength="500" rows="3"></textarea><button class="checkout" type="submit">Submit application</button></form></div></div>
   <div class="modal" id="compareModal" aria-hidden="true"><div class="modal-card compare-modal-card" role="dialog" aria-modal="true" aria-labelledby="compareTitle"><div class="drawer-head"><h2 id="compareTitle">Compare your shortlist</h2><button class="close" id="closeCompare" type="button" aria-label="Close comparison">✕</button></div><div id="compareBody"></div></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -207,3 +226,4 @@
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
+

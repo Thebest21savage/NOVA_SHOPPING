@@ -54,8 +54,11 @@ function renderProduct() {
   document.getElementById("mobilePrice").textContent = moneyLabel(product.price);
   document.getElementById("detailAddBtn").dataset.add = String(product.id);
   document.getElementById("mobileAddBtn").dataset.add = String(product.id);
+  document.getElementById("detailAddBtn").dataset.quantity = "1";
+  document.getElementById("mobileAddBtn").dataset.quantity = "1";
   document.getElementById("detailSaveBtn").dataset.save = String(product.id);
   document.getElementById("detailCompareBtn").dataset.compareId = String(product.id);
+  document.getElementById("watchMoreBtn").href = "./discover.html?product=" + product.id + "&q=" + encodeURIComponent(product.name);
   document.getElementById("mainProductImage").src = "../" + product.image.replace(/^\.\//, "");
   document.getElementById("mainProductImage").alt = product.name + " sample catalog illustration";
   document.getElementById("galleryCaption").textContent = product.name + " · catalog illustration";
@@ -122,11 +125,11 @@ function renderGallery() {
 }
 
 function renderVideoCards() {
-  const types = ["Reviews","Real-world tests","Unboxings","Comparisons"];
-  const titles = ["A closer look at the details","What to consider for everyday use","First impressions and setup","How it compares in the NOVA catalog"];
+  const types = ["Sample listing","Before you buy","In daily life","Product story"];
+  const titles = ["A closer look at the catalog illustration","Questions to confirm with the seller","How this sample listing is positioned","Explore this product in NOVA Discover"];
   const image = "../" + product.image.replace(/^\.\//, "");
-  document.getElementById("videoGrid").innerHTML = types.map((type, index) => '<button class="video-card" type="button" data-video-title="' + titles[index] + '"><span class="video-thumb video-tone-' + index + '"><img src="' + image + '" alt="" loading="lazy"><span class="play-mark" aria-hidden="true">▶</span><span class="video-type">' + type + '</span></span><b>' + titles[index] + '</b><small>NOVA creator spotlight · placeholder</small></button>').join("");
-  document.querySelectorAll("[data-video-title]").forEach(button => button.addEventListener("click", () => openVideo(button.dataset.videoTitle, "Creator videos about " + product.name + " will appear here when product-specific media is connected.")));
+  const discoverUrl = "./discover.html?product=" + product.id + "&q=" + encodeURIComponent(product.name);
+  document.getElementById("videoGrid").innerHTML = types.map((type, index) => '<a class="video-card" href="' + discoverUrl + '"><span class="video-thumb video-tone-' + index + '"><img src="' + image + '" alt="" loading="lazy"><span class="video-type">' + type + '</span></span><b>' + titles[index] + '</b><small>NOVA editorial sample · no creator video linked</small></a>').join("");
 }
 
 function makeReviewSamples() {
@@ -218,7 +221,7 @@ function renderPriceHistory() {
   });
   const line = points.map(([x,y],index) => (index ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join(" ");
   const area = line + " L" + points.at(-1)[0] + " 91 L" + points[0][0] + " 91 Z";
-  document.getElementById("priceChart").innerHTML = '<svg viewBox="0 0 385 100" role="img" aria-label="Illustrative sample price chart"><path d="' + area + '" fill="#F0ECF7"/><path d="' + line + '" fill="none" stroke="#6750A4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + points.at(-1)[0] + '" cy="' + points.at(-1)[1].toFixed(1) + '" r="4" fill="#6750A4"/></svg><div><span>Earlier sample</span><span>Current sample</span></div>';
+  document.getElementById("priceChart").innerHTML = '<svg viewBox="0 0 385 100" role="img" aria-label="Illustrative sample price chart"><path d="' + area + '" fill="#eeeeee"/><path d="' + line + '" fill="none" stroke="#555555" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' + points.at(-1)[0] + '" cy="' + points.at(-1)[1].toFixed(1) + '" r="4" fill="#555555"/></svg><div><span>Earlier sample</span><span>Current sample</span></div>';
 }
 
 function renderBuyingOptions() {
@@ -281,16 +284,28 @@ function setupEvents() {
   initCart({onSavedChange:updateSavedButton,notify});
   initAuth(notify);
   document.getElementById("checkoutBtn").addEventListener("click",() => startCheckout(notify));
+  const quantityInput = document.getElementById("detailQuantity");
+  const updateQuantity = () => {
+    const quantity = Math.max(1,Math.min(99,Math.floor(Number(quantityInput.value) || 1)));
+    quantityInput.value = String(quantity);
+    document.getElementById("detailAddBtn").dataset.quantity = String(quantity);
+    document.getElementById("mobileAddBtn").dataset.quantity = String(quantity);
+  };
+  quantityInput.addEventListener("change",updateQuantity);
+  quantityInput.addEventListener("input",updateQuantity);
+  document.addEventListener("click",event => {
+    const step = event.target.closest("[data-quantity-step]");
+    if (!step) return;
+    quantityInput.value = String(Math.max(1,Math.min(99,(Number(quantityInput.value) || 1) + Number(step.dataset.quantityStep))));
+    updateQuantity();
+  });
+  document.getElementById("buyNowBtn").addEventListener("click",() => startCheckout(notify,[{product_id:String(product.id),quantity:Math.max(1,Number(quantityInput.value) || 1)}]));
   document.getElementById("detailSearchForm").addEventListener("submit",event => {
     event.preventDefault();
     const term = document.getElementById("detailSearchInput").value.trim();
     if (term) window.location.href = "../index.html?q=" + encodeURIComponent(term) + "#productsSection";
   });
   document.getElementById("savedBtn").addEventListener("click",() => window.location.assign("../index.html?view=saved#productsSection"));
-  document.getElementById("novaAiHeader").addEventListener("click",() => {
-    document.getElementById("whyNOVA").scrollIntoView({behavior:"smooth"});
-    notify("NOVA’s sample decision notes are below.");
-  });
   document.getElementById("detailCompareBtn").addEventListener("click",() => toggleCompare(product.id));
   document.addEventListener("click",event => {
     const button = event.target.closest("[data-compare-id]");
@@ -301,7 +316,6 @@ function setupEvents() {
   document.getElementById("compareModal").addEventListener("click",event => { if (event.target.id === "compareModal") setOpen("compareModal",false); });
   document.getElementById("closeVideo").addEventListener("click",() => setOpen("videoModal",false));
   document.getElementById("videoModal").addEventListener("click",event => { if (event.target.id === "videoModal") setOpen("videoModal",false); });
-  document.getElementById("watchMoreBtn").addEventListener("click",() => openVideo("More about " + product.name,"A product-specific creator feed will appear here when video content is connected."));
   document.getElementById("reviewMediaBtn").addEventListener("click",() => openVideo("Customer photos and videos","Customer-uploaded media is not connected yet. This preview uses NOVA catalog artwork."));
   document.getElementById("reviewSearch").addEventListener("input",renderReviews);
   document.getElementById("reviewFilter").addEventListener("change",renderReviews);

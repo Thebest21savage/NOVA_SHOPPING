@@ -26,7 +26,7 @@
         <input id="detailSearchInput" type="search" placeholder="Search products, ideas, and more" aria-label="Search products">
         <button type="submit">Search</button>
       </form>
-      <button class="nova-ai-link" id="novaAiHeader" type="button"><span class="ai-spark" aria-hidden="true">✦</span><span>NOVA guide</span></button>
+      <a class="nova-ai-link" id="novaAiHeader" href="./ai.html"><span class="ai-spark" aria-hidden="true">✦</span><span>NOVA AI</span></a>
       <div class="head-actions">
         <button id="ordersNavBtn" type="button" aria-label="View orders"><svg class="action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16l-3.5-2-3.5 2-3.5-2L5 20V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 9h7m-7 4h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="label">Orders</span></button>
         <button id="accountBtn" type="button" aria-label="Open profile"><svg class="action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 20c.6-3.6 2.8-5.4 6.5-5.4s5.9 1.8 6.5 5.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="label" id="accountLabel">Profile</span></button>
@@ -70,14 +70,15 @@
         <div class="product-options" id="productOptions"></div>
         <p class="option-feedback" id="optionFeedback" hidden>Selection preview only. Variant inventory is not connected; the cart uses the base sample listing.</p>
 
-        <div class="buy-actions"><button class="primary-button detail-add" id="detailAddBtn" type="button" data-add="1">Add to Cart <span aria-hidden="true">→</span></button><button class="secondary-action" id="detailSaveBtn" type="button" data-save="1" aria-pressed="false">♡ <span>Save</span></button><button class="secondary-action" id="detailCompareBtn" type="button" aria-pressed="false">⚖ <span>Add to compare</span></button></div>
+        <div class="quantity-select"><label for="detailQuantity">Quantity</label><div><button type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button><input id="detailQuantity" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button></div></div>
+        <div class="buy-actions"><button class="primary-button detail-add" id="detailAddBtn" type="button" data-add="1">Add to Cart <span aria-hidden="true">→</span></button><button class="primary-button buy-now" id="buyNowBtn" type="button">Buy now</button><button class="secondary-action" id="detailSaveBtn" type="button" data-save="1" aria-pressed="false">♡ <span>Save</span></button><button class="secondary-action" id="detailCompareBtn" type="button" aria-pressed="false">⚖ <span>Add to compare</span></button></div>
         <div class="detail-assurances"><span><b>✓</b> Clear sample pricing</span><span><b>↗</b> Compare useful details</span><span><b>♡</b> Save for later</span></div>
         <p class="catalog-disclosure">Ratings, review counts, prior prices, media, and purchase options on this page are sample data for the NOVA prototype.</p>
       </div>
     </section>
 
     <nav class="quick-nav" aria-label="Product information sections">
-      <a class="active" href="#overview" aria-current="location">Overview</a><a href="#whyNOVA">Why NOVA Recommends It</a><a href="#beforeYouBuy">Before You Buy</a><a href="#watch">Watch</a><a href="#reviews">Reviews</a><a href="#compare">Compare</a><a href="#specs">Specs</a>
+      <a class="active" href="#overview" aria-current="location">Overview</a><a href="#whyNOVA">Why NOVA Recommends It</a><a href="#beforeYouBuy">Before You Buy</a><a href="#watch">Stories</a><a href="#reviews">Reviews</a><a href="#compare">Compare</a><a href="#specs">Specs</a>
     </nav>
 
     <section class="decision-section" id="whyNOVA" aria-labelledby="decisionTitle">
@@ -90,9 +91,9 @@
     </section>
 
     <section class="watch-section" id="watch" aria-labelledby="watchTitle">
-      <div class="section-heading section-heading-row"><div><p class="section-kicker">PRODUCT-SPECIFIC VIDEO PREVIEWS</p><h2 id="watchTitle">Watch This Product</h2><p>Reviews, real-world tests, unboxings, and comparisons for this item.</p></div><button class="text-button" id="watchMoreBtn" type="button">Watch More <span aria-hidden="true">→</span></button></div>
+      <div class="section-heading section-heading-row"><div><p class="section-kicker">PRODUCT STORIES</p><h2 id="watchTitle">See this product in context.</h2><p>Explore NOVA’s sample product notes and illustrations. Creator video is not connected yet.</p></div><a class="text-button" id="watchMoreBtn" href="./discover.html">Explore Discover <span aria-hidden="true">→</span></a></div>
       <div class="video-grid" id="videoGrid"></div>
-      <p class="section-disclosure">Video cards are illustrative placeholders for this product. Creator uploads and video playback are not connected.</p>
+      <p class="section-disclosure">These editorial sample cards link to the product-specific Discover story. Customer uploads and creator videos are not connected.</p>
     </section>
 
     <section class="reviews-section" id="reviews" aria-labelledby="reviewsTitle">
@@ -148,7 +149,7 @@
   </main>
 
   <footer class="footer detail-footer">
-    <div class="footer-main"><div class="footer-brand"><a class="brand" href="../index.html" aria-label="NOVA Shopping home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-word">NOVA<span>✦</span></span></a><p>Find your next favorite thing.</p></div><div class="footer-column"><h2>Shop</h2><a href="../index.html#productsSection">Trending</a><a href="../index.html#categoriesSection">Categories</a><a href="../index.html?view=deals#productsSection">Curated deals</a></div><div class="footer-column"><h2>NOVA</h2><a href="#whyNOVA">Decision center</a><a href="#watch">Product video previews</a><a href="#compare">Compare options</a></div><div class="footer-column"><h2>Help</h2><a href="#fullDetails">Product details</a><button type="button" id="ordersFooterBtn">Order history</button></div><div class="footer-column"><h2>Community</h2><a href="../index.html#aboutNova">About NOVA</a><a href="#reviews">Review previews</a></div></div>
+    <div class="footer-main"><div class="footer-brand"><a class="brand" href="../index.html" aria-label="NOVA Shopping home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-word">NOVA<span>✦</span></span></a><p>Find your next favorite thing.</p></div><div class="footer-column"><h2>Shop</h2><a href="../index.html#productsSection">Trending</a><a href="../index.html#categoriesSection">Categories</a><a href="../index.html?view=deals#productsSection">Curated deals</a></div><div class="footer-column"><h2>NOVA</h2><a href="#whyNOVA">Decision center</a><a href="#watch">Product stories</a><a href="#compare">Compare options</a></div><div class="footer-column"><h2>Help</h2><a href="#fullDetails">Product details</a><button type="button" id="ordersFooterBtn">Order history</button></div><div class="footer-column"><h2>Community</h2><a href="../index.html#aboutNova">About NOVA</a><a href="#reviews">Review previews</a></div></div>
     <div class="footer-bottom"><span>© 2026 NOVA Shopping · Independent demo storefront</span><span>Thoughtful discovery. Clear choices.</span></div>
   </footer>
 
@@ -167,3 +168,4 @@
   <script type="module" src="../js/product-page.js"></script>
 </body>
 </html>
+

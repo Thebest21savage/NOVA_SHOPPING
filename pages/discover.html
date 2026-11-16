@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore NOVA’s sample editorial product stories and find catalog details that help you shop with clarity.">
+  <title>NOVA Discover — NOVA Shopping</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/rounded.css">
+  <link rel="stylesheet" href="../css/discover.css">
+</head>
+<body class="discover-page">
+  <div class="announcement"><span aria-hidden="true">✦</span> Find a story behind the things you love <span aria-hidden="true">✦</span></div>
+  <header class="header"><div class="header-shell">
+    <a class="brand" href="../index.html" aria-label="NOVA Shopping home"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-word">NOVA<span>✦</span></span></a>
+    <a class="categories-button" href="../index.html#categoriesSection">Shop</a>
+    <form class="search" action="../index.html" role="search"><span class="search-icon" aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search NOVA’s catalog" aria-label="Search NOVA’s catalog"><button type="submit">Search</button></form>
+    <a class="nova-ai-link" href="./ai.html"><span class="ai-spark" aria-hidden="true">✦</span><span>NOVA AI</span></a>
+    <div class="ai-head-actions"><a href="../index.html?account=1" aria-label="Open NOVA account">Profile</a><a href="../index.html?cart=1" aria-label="Open shopping cart">Cart</a></div>
+  </div></header>
+  <div class="nav-wrap"><nav class="nav" aria-label="NOVA pages"><a href="../index.html">Home</a><a href="../index.html#newArrivals">New arrivals</a><a class="active" href="./discover.html" aria-current="page">Discover</a><a href="./ai.html">NOVA AI</a></nav></div>
+
+  <main class="discover-shell">
+    <section class="discover-hero" aria-labelledby="discoverTitle">
+      <div class="discover-hero-copy"><p class="section-kicker">LOOK CLOSER. FIND YOUR THING.</p><h1 id="discoverTitle">Good finds have<br><em>good stories.</em></h1><p>Explore NOVA’s editorial notes, product details, and sample catalog. Every story here is an example from NOVA, not a customer or creator post.</p></div>
+      <div class="discover-hero-art"><img src="../assets/images/hero-studio.svg" alt="A selection of products from the NOVA sample catalog"><span>NOVA EDIT · SAMPLE STORIES</span></div>
+    </section>
+    <section class="discover-feed-section" id="following" aria-label="NOVA sample stories">
+      <div class="discover-feed-top"><div class="discover-tabs" role="tablist" aria-label="Choose a Discover feed"><button type="button" id="forYouTab" role="tab" aria-selected="true">For You</button><button type="button" id="followingTab" role="tab" aria-selected="false">Following <span id="followingCount">0</span></button></div>
+        <label class="discover-category">Category<select id="discoverCategory"><option value="All">All categories</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Sports</option><option>Toys</option><option>Books</option></select></label>
+      </div>
+      <p class="discover-disclosure">These editorial cards use NOVA’s local sample illustrations and catalog descriptions. Follows, likes, saved products, and comments stay on this browser and are not shared publicly.</p>
+      <div class="discover-grid" id="discoverGrid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="discover-footer"><a class="brand" href="../index.html"><span class="brand-word">NOVA<span>✦</span></span></a><span>Thoughtful discovery. Clear choices.</span><a href="./ai.html">Find with NOVA AI →</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="../js/discover.js"></script>
+</body>
+</html>
+

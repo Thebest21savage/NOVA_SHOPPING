@@ -1,10 +1,8 @@
 # NOVA Shopping
 
-**Discover better. Shop smarter.**
+NOVA is a responsive sample storefront with product search and filtering, product details, local cart and saved items, comparison, Supabase customer accounts, and Stripe Checkout integration points. The visual system is black and white with soft, rounded surfaces.
 
-NOVA is a shopping storefront with product discovery, a product detail experience, customer accounts, saved items, a cart, and an integration-ready Supabase and Stripe foundation.
-
-The storefront uses a light, editorial retail layout with locally stored sample product illustrations. Ratings, previous prices, comparison sources, and delivery examples are demo content, not live marketplace data. The NOVA AI budget helper filters the local sample catalog; it does not use an AI service or a customer taste profile.
+The 12 products and their illustrations live in the frontend sample catalog. Prices, previous prices, ratings, review counts, availability, delivery, offers, and story content are examples; they are not live marketplace data. Supabase and Stripe only work when their services are configured.
 
 ## Project structure
 
@@ -12,92 +10,93 @@ The storefront uses a light, editorial retail layout with locally stored sample 
 NOVA_SHOPPING/
 ├── index.html
 ├── pages/
-│   └── product.html     # Product detail, decision, review, and buying experience
-├── assets/
-│   └── images/           # Original local product and category illustrations
+│   ├── ai.html                 # Catalog discovery and optional provider-backed shopping assistant
+│   ├── discover.html           # NOVA editorial sample feed
+│   └── product.html            # Product decision and detail page
 ├── css/
-│   ├── main.css          # Design tokens, base styles, header, hero, page layout
-│   ├── components.css    # Product cards, categories, tools, dialogs, responsive rules
-│   ├── animations.css    # Motion, ambient effects, reduced-motion support
-│   ├── product-detail.css # Product page layout, media, decision sections, responsive styles
-│   └── rounded.css       # Shared corner tokens and soft card/control shapes
+│   ├── main.css                # Design tokens, global layout, homepage and header
+│   ├── components.css          # Storefront cards, dialogs, tools and responsive rules
+│   ├── animations.css          # Motion and reduced-motion support
+│   ├── rounded.css             # Shared corner and soft-shape system
+│   ├── product-detail.css      # Product detail layout
+│   ├── ai.css                  # NOVA AI page
+│   └── discover.css            # Discover feed
 ├── js/
-│   ├── products.js       # Sample catalog, categories, product and comparison rendering
-│   ├── cart.js           # Cart and saved-item state, local storage, cart drawer
-│   ├── search.js         # Search, categories, filters, sorting, discovery state
-│   ├── auth.js           # Supabase sign-in, sign-up, sign-out, and order history
-│   ├── checkout.js       # Shared Stripe Checkout handoff
-│   ├── product-detail-data.js # Product-specific decision notes for the sample catalog
-│   ├── product-page.js   # Product page gallery, reviews, comparisons, and interactions
-│   ├── app.js            # Homepage wiring, NOVA Tools, and feature actions
+│   ├── products.js             # Sample catalog, cards, categories and comparison
+│   ├── shopping-engine.js      # Local intent parsing, catalog ranking and search
+│   ├── cart.js                 # Cart and saved items in local storage
+│   ├── search.js               # Search, categories, filters and sort
+│   ├── auth.js                 # Supabase sign-in, sign-up and order history
+│   ├── checkout.js             # Stripe Checkout handoff
+│   ├── ai-shopping.js          # NOVA AI page and local/provider mode selection
+│   ├── discover.js             # Browser-local sample-feed interactions
+│   ├── product-detail-data.js  # Product notes for sample catalog items
+│   ├── product-page.js         # Product detail rendering and interactions
+│   └── app.js                  # Homepage wiring and modal/tool actions
+├── assets/images/              # Original local SVG illustrations
 ├── supabase/
 │   ├── config.toml
 │   ├── schema.sql
 │   └── functions/
 │       ├── create-checkout/index.ts
-│       └── stripe-webhook/index.ts
-├── .gitignore
-├── config.example.js
+│       ├── stripe-webhook/index.ts
+│       └── nova-shopping-assistant/index.ts
+├── config.example.js           # Public Supabase URL/key placeholders only
 └── README.md
 ```
 
-Product detail links open `pages/product.html?id=<product-id>`. Search, account, cart, and order history continue to use the shared storefront modules. Separate search and profile routes are not currently implemented.
-
 ## Run locally
 
-The app uses JavaScript modules, so serve the project over HTTP instead of opening `index.html` directly with a `file://` URL.
+Serve the project over HTTP so browser JavaScript modules work. Opening `index.html` via `file://` is not supported.
 
-1. Copy `config.example.js` to `config.js` and set the Supabase project URL and public anon key if you want to enable account features.
-2. Start a local server from the repository root. For example, with Python on Windows:
+```powershell
+py -m http.server 8000
+```
 
-   ```powershell
-   py -m http.server 8000
-   ```
+Then open `http://localhost:8000`. Python on macOS/Linux can use `python3 -m http.server 8000`.
 
-   Or on macOS/Linux:
+The storefront, local search, catalog demo, cart, saved items, comparison, and Discover sample interactions can be explored without a backend. Copy `config.example.js` to the ignored `config.js` and set the project URL and public anon key to enable Supabase account features. Never put a Supabase service-role key, Stripe secret, or model provider key in browser files.
+
+## NOVA AI
+
+NOVA AI works in **catalog demo mode** by default. It parses category and budget language, ranks the local sample catalog, and handles follow-up requests such as “something cheaper” using the prior shortlist. It is a transparent catalog algorithm, not a generative AI model.
+
+An optional OpenAI-compatible provider can interpret shopping requests through the authenticated `nova-shopping-assistant` Supabase Edge Function:
+
+1. Configure Supabase in your private `config.js` and sign in to a NOVA account.
+2. Link the Supabase CLI to the project and deploy the function:
 
    ```sh
-   python3 -m http.server 8000
+   supabase login
+   supabase link --project-ref YOUR_PROJECT_REF
+   supabase functions deploy nova-shopping-assistant
    ```
 
-3. Open `http://localhost:8000` in a browser.
+3. Set the provider API key and an exact comma-separated list of allowed website origins as Supabase Edge Function secrets. For local development, include `http://localhost:8000`; for production, include your site origin.
 
-The storefront can be browsed without Supabase configuration. Account and checkout actions will explain when a service is not configured.
+   ```sh
+   supabase secrets set NOVA_AI_API_KEY=YOUR_PROVIDER_KEY NOVA_AI_ALLOWED_ORIGINS="http://localhost:8000,https://your-domain.example" NOVA_AI_MODEL=gpt-4o-mini
+   ```
 
-## Frontend modules
+   `NOVA_AI_BASE_URL` is optional and defaults to the OpenAI chat completions endpoint. Keep the provider key in Supabase secrets. A provider account may incur usage charges according to its own plan.
 
-- `products.js` owns the sample catalog, category data, and product/comparison markup.
-- `cart.js` owns the cart and saved-product lists in `localStorage`.
-- `search.js` owns the current search, category, filter, sort, and discovery selections.
-- `auth.js` connects the account UI and order history to Supabase.
-- `app.js` joins the modules and handles checkout and the NOVA Tools actions.
-- `checkout.js` shares the existing Supabase Edge Function checkout handoff between the homepage and product page.
-- `product-detail-data.js` contains clearly labeled prototype notes for each seeded sample product. Review, video, buying-option, and price-history examples are illustrative; they are not live feeds.
-- `product-page.js` renders product details, gallery states, comparison, local price-alert preferences, and the responsive section navigation.
+4. In your private `config.js`, set `enableAiProvider: true`. The page calls the function only for a signed-in user. If it is not configured, unavailable, or rejects a request, NOVA clearly returns to local catalog demo mode.
 
-Stylesheets are loaded in order: `main.css`, `components.css`, then `animations.css`.
+The function verifies the signed-in user, checks the configured origin, bounds the request and catalog payload, limits requests per user on a best-effort in-memory basis, filters requested and returned IDs against a server-side copy of NOVA’s sample catalog, and never sends the provider key to the browser. Keep that server catalog aligned when the frontend sample products change. Product prices, reviews, fulfillment, and inventory remain sample data in either mode. A separate deployment rate limiter is recommended before a public launch.
 
-Product and category art is stored in `assets/images/` and loaded locally. The homepage's comparison panel uses illustrative sample offers and price history; live seller offers and historical price feeds are not connected. Product spotlight panels are illustrations rather than videos or customer uploads.
+## Supabase and Stripe
 
-## Supabase and Stripe setup
+Run `supabase/schema.sql` in the Supabase SQL editor to install the existing account, order, seller, rewards, price alert, list, and catalog tables. The project’s existing `create-checkout` and `stripe-webhook` functions remain in place. Their Stripe secret and webhook settings must stay in server-side Supabase secrets. Seller applications require the schema and a signed-in account; seller storefronts and payouts are not implemented. Price targets can be saved locally or to an account; no automatic price monitor or alert sender exists.
 
-1. Create a Supabase project.
-2. Run `supabase/schema.sql` in the Supabase SQL Editor.
-3. Set `supabaseUrl` and `supabaseAnonKey` in your local `config.js`.
-4. Deploy `supabase/functions/create-checkout/index.ts` and `supabase/functions/stripe-webhook/index.ts`.
-5. Set these Edge Function secrets: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `SITE_URL`.
-6. Configure a Stripe webhook for `checkout.session.completed` and `checkout.session.expired`.
-7. Add the deployed site URL to Supabase Auth redirect settings and configure the Stripe Checkout return URLs.
+## Search, shopping and Discover
 
-Use Stripe test mode first. Do not put a Supabase service-role key or Stripe secret in `config.js`, frontend JavaScript, or any committed file. The browser anon key is intended to be public; protect data with reviewed row-level security policies.
+- Homepage search, category selection, new arrivals, price/rating filters, sorting, saved items, deals, and comparison use the same local sample catalog.
+- Product details retain the gallery, comparison, sample reviews, specifications, price examples, and related items. Review, video, seller offer, and price history content is clearly presented as illustrative.
+- Discover stories are editorial sample cards, not user or creator submissions. Followed collections, likes, private notes/comments, saved products, and sharing shortcuts are device-local. They are not published to a shared social feed.
+- Cart and saved items continue to use browser local storage. Checkout uses the existing Supabase Edge Function when configured.
+- NOVA Tools replaces text prompts with forms. Rewards show only data already in the connected ledger.
 
-## Current feature boundaries
+## Accessibility and responsive behavior
 
-- Checkout is disabled until Supabase and Stripe are configured. The Edge Function validates product prices and inventory server-side.
-- The sample catalog is local demo data; the SQL file seeds matching product records.
-- Price targets can be stored in Supabase when accounts are configured. Automatic price-drop notifications need a separate monitoring service.
-- Rewards balance and seller application status use the existing schema, but reward earning/redemption and seller storefronts/payouts are not enabled.
-- Shared lists, group voting, shipping/tax calculations, review moderation, production fulfillment, refund/dispute handling, customer support, and an AI-provider integration still need implementation.
-- NOVA AI suggestions use the sample catalog and budget locally; they are not generated by an AI service.
+The interface uses semantic headings, labeled controls, keyboard-accessible actions, visible focus states, reduced-motion support, and narrow-screen layouts. Product illustrations are original SVG assets so their appearance remains crisp at different sizes.
 
-Before accepting live payments, review RLS policies, fulfillment, inventory updates, idempotency, refunds and disputes, rate limits, backups, privacy/terms/refund policies, and payment compliance.

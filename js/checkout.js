@@ -1,8 +1,8 @@
 import { cartItemsForCheckout } from "./cart.js";
 import { getCurrentUser, getSupabase } from "./auth.js";
 
-export async function startCheckout(notify) {
-  const items = cartItemsForCheckout();
+export async function startCheckout(notify, selectedItems = cartItemsForCheckout()) {
+  const items = selectedItems.filter(item => item?.product_id && Number.isInteger(Number(item.quantity)) && Number(item.quantity) > 0);
   if (!items.length) return;
   const supabase = getSupabase();
   if (!supabase) { notify("Connect Supabase and Stripe to enable secure checkout."); return; }

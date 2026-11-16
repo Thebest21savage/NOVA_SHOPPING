@@ -14,7 +14,8 @@ let savedItems = readStore("nova-saved", []);
 export const getSavedItems = () => savedItems;
 
 function updateCount() {
-  document.getElementById("cartCount").textContent = Object.values(cart).reduce((sum, quantity) => sum + Number(quantity || 0), 0);
+  const counter = document.getElementById("cartCount");
+  if (counter) counter.textContent = Object.values(cart).reduce((sum, quantity) => sum + Number(quantity || 0), 0);
 }
 
 function persistCart() {
@@ -24,6 +25,23 @@ function persistCart() {
 
 function persistSaved() {
   localStorage.setItem("nova-saved", JSON.stringify(savedItems));
+}
+
+export function addItemToCart(productId, quantity = 1) {
+  const product = byId(productId);
+  const amount = Number(quantity);
+  if (!product || !Number.isInteger(amount) || amount < 1) return false;
+  cart[product.id] = (cart[product.id] || 0) + amount;
+  persistCart();
+  return true;
+}
+
+export function toggleSavedItem(productId) {
+  const id = Number(productId);
+  if (!byId(id)) return false;
+  savedItems = savedItems.includes(id) ? savedItems.filter(item => item !== id) : [...savedItems, id];
+  persistSaved();
+  return savedItems.includes(id);
 }
 
 export function cartItemsForCheckout() {
@@ -48,19 +66,17 @@ export function initCart({ onSavedChange, notify }) {
   document.addEventListener("click", event => {
     const addButton = event.target.closest("[data-add]");
     if (addButton) {
-      const id = addButton.dataset.add;
-      cart[id] = (cart[id] || 0) + 1;
-      persistCart();
-      notify("Added to your cart");
+      const quantity = Number(addButton.dataset.quantity) || 1;
+      addItemToCart(addButton.dataset.add, quantity);
+      notify(quantity === 1 ? "Added to your cart" : quantity + " added to your cart");
     }
 
     const saveButton = event.target.closest("[data-save]");
     if (saveButton) {
       const id = Number(saveButton.dataset.save);
-      savedItems = savedItems.includes(id) ? savedItems.filter(item => item !== id) : [...savedItems,id];
-      persistSaved();
+      const saved = toggleSavedItem(id);
       onSavedChange();
-      notify(savedItems.includes(id) ? "Saved for later" : "Removed from saved");
+      notify(saved ? "Saved for later" : "Removed from saved");
     }
 
     const quantityButton = event.target.closest("[data-qty]");
@@ -89,3 +105,4 @@ export function initCart({ onSavedChange, notify }) {
   renderCart();
   updateCount();
 }
+

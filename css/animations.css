@@ -1,9 +1,9 @@
 .primary-button, .secondary-button, .add, .checkout, .round-action, .categories-button, .nova-ai-link, .head-actions button, .nav button, .chip, .text-button, .tool-trigger, .tool-cta, .close, .tools-tab, .mobile-tools {
   transition: color .28s ease, background-color .28s ease, border-color .28s ease, box-shadow .32s cubic-bezier(.22,.68,.2,1), transform .32s cubic-bezier(.22,.68,.2,1);
 }
-.primary-button:hover, .secondary-button:hover, .add:hover, .checkout:hover { transform: translateY(-2px); box-shadow: 0 7px 17px rgba(61,43,98,.16); }
+.primary-button:hover, .secondary-button:hover, .add:hover, .checkout:hover { transform: translateY(-2px); box-shadow: 0 7px 17px rgba(51, 51, 51,.16); }
 .primary-button:active, .secondary-button:active, .add:active, .checkout:active { transform: translateY(0); }
-.round-action:hover { transform: translateY(-2px) scale(1.08); box-shadow: 0 4px 10px rgba(38,30,58,.12); }
+.round-action:hover { transform: translateY(-2px) scale(1.08); box-shadow: 0 4px 10px rgba(34, 34, 34,.12); }
 .categories-button:hover, .nova-ai-link:hover, .head-actions button:hover, .nav button:hover, .chip:hover, .text-button:hover, .tool-cta:hover, .close:hover { transform: translateY(-1px); }
 .motion-ready .js-reveal { opacity: 0; transform: translateY(10px); transition: opacity .55s ease, transform .55s ease; }
 .motion-ready .js-reveal.revealed { opacity: 1; transform: translateY(0); }
@@ -13,26 +13,26 @@
   .hero-visual:hover > img, .hero-visual:focus-visible > img { transform: scale(1.065); }
   .hero-visual:hover .hero-arrow, .hero-visual:focus-visible .hero-arrow { background: rgba(255,255,255,.18); transform: translate(2px,-2px); }
   .hero-side-card { transition: transform .5s cubic-bezier(.22,.68,.2,1), box-shadow .5s cubic-bezier(.22,.68,.2,1); }
-  .hero-side-card:hover, .hero-side-card:focus-visible { z-index: 2; box-shadow: 0 15px 30px rgba(38,30,58,.2); transform: translateY(-3px) scale(1.025); }
+  .hero-side-card:hover, .hero-side-card:focus-visible { z-index: 2; box-shadow: 0 15px 30px rgba(34, 34, 34,.2); transform: translateY(-3px) scale(1.025); }
   .hero-side-card:hover > img, .hero-side-card:focus-visible > img { transform: scale(1.07); }
   .hero-side-card:hover .hero-side-copy em, .hero-side-card:focus-visible .hero-side-copy em { max-height: 32px; margin-top: 8px; opacity: 1; transform: translateY(0); }
 
-  .product:hover, .product:focus-within { z-index: 3; border-color: #e9e3f1; box-shadow: 0 15px 32px rgba(38,30,58,.11); transform: translateY(-6px) scale(1.018); }
+  .product:hover, .product:focus-within { z-index: 3; border-color: #e5e5e5; box-shadow: 0 15px 32px rgba(34, 34, 34,.11); transform: translateY(-6px) scale(1.018); }
   .product:hover .product-image, .product:focus-within .product-image { transform: scale(1.075); }
   .product:hover .product-quick-peek, .product:focus-within .product-quick-peek { opacity: 1; transform: translateY(0); }
 
-  .category:hover, .category:focus-visible { z-index: 2; box-shadow: 0 10px 24px rgba(38,30,58,.12); transform: translateY(-5px) scale(1.035); }
+  .category:hover, .category:focus-visible { z-index: 2; box-shadow: 0 10px 24px rgba(34, 34, 34,.12); transform: translateY(-5px) scale(1.035); }
   .category:hover img, .category:focus-visible img { transform: scale(1.045); }
 
-  .picked-item:hover, .picked-item:focus-visible { z-index: 2; box-shadow: 0 13px 27px rgba(30,25,39,.18); transform: translateY(-4px) scale(1.025); }
+  .picked-item:hover, .picked-item:focus-visible { z-index: 2; box-shadow: 0 13px 27px rgba(27, 27, 27,.18); transform: translateY(-4px) scale(1.025); }
   .picked-item:hover img, .picked-item:focus-visible img { transform: scale(1.085); }
   .picked-item:hover em, .picked-item:focus-visible em { max-height: 24px; margin-top: 5px; opacity: 1; transform: translateY(0); }
 
-  .discovery-card:hover, .discovery-card:focus-within { z-index: 2; box-shadow: 0 16px 34px rgba(38,30,58,.18); transform: translateY(-5px) scale(1.02); }
+  .discovery-card:hover, .discovery-card:focus-within { z-index: 2; box-shadow: 0 16px 34px rgba(34, 34, 34,.18); transform: translateY(-5px) scale(1.02); }
   .discovery-card:hover > img, .discovery-card:focus-within > img { transform: scale(1.075); }
-  .deal-card:hover, .deal-card:focus-within { z-index: 2; border-color: #d8d1e2; box-shadow: 0 13px 28px rgba(38,30,58,.12); transform: translateY(-5px) scale(1.018); }
+  .deal-card:hover, .deal-card:focus-within { z-index: 2; border-color: #d4d4d4; box-shadow: 0 13px 28px rgba(34, 34, 34,.12); transform: translateY(-5px) scale(1.018); }
   .deal-card:hover .deal-art img, .deal-card:focus-within .deal-art img { transform: scale(1.06); }
-  .comparison-example:hover { box-shadow: 0 16px 34px rgba(38,30,58,.1); transform: translateY(-4px); }
+  .comparison-example:hover { box-shadow: 0 16px 34px rgba(34, 34, 34,.1); transform: translateY(-4px); }
 }
 
 @media (hover: none) {
@@ -43,3 +43,4 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+

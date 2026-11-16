@@ -4,6 +4,8 @@ export const viewState = {
   category: "All",
   filter: "All",
   query: "",
+  maxPrice: "",
+  minRating: 0,
   dealsOnly: false,
   savedOnly: false,
   discoveryIds: null
@@ -40,8 +42,12 @@ export function showDiscoveryResults(ids, render) {
   viewState.dealsOnly = false;
   viewState.savedOnly = false;
   viewState.query = "";
+  viewState.maxPrice = "";
+  viewState.minRating = 0;
   viewState.discoveryIds = ids;
   document.getElementById("searchInput").value = "";
+  document.getElementById("priceMax").value = "";
+  document.getElementById("ratingFilter").value = "0";
   document.querySelectorAll("[data-filter]").forEach(button => button.classList.toggle("active", button.dataset.filter === "All"));
   render();
   scrollToProducts();
@@ -51,6 +57,10 @@ export function initSearch(render) {
   const params = new URLSearchParams(window.location.search);
   const incomingQuery = (params.get("q") || "").trim();
   const incomingCategory = params.get("category");
+  const incomingMaxPrice = params.get("max");
+  const incomingRating = params.get("rating");
+  if (incomingMaxPrice && Number.isFinite(Number(incomingMaxPrice))) viewState.maxPrice = incomingMaxPrice;
+  if (incomingRating && Number.isFinite(Number(incomingRating))) viewState.minRating = Number(incomingRating);
   const validCategories = new Set(categories.map(([name]) => name));
   if (incomingQuery) {
     viewState.query = incomingQuery;
@@ -63,6 +73,8 @@ export function initSearch(render) {
   } else if (params.get("view") === "saved") {
     viewState.savedOnly = true;
   }
+  document.getElementById("priceMax").value = viewState.maxPrice;
+  document.getElementById("ratingFilter").value = String(viewState.minRating);
   document.querySelectorAll("[data-filter]").forEach(button => button.classList.toggle("active", button.dataset.filter === viewState.filter));
 
   document.getElementById("categoriesBtn").addEventListener("click", scrollToCategories);
@@ -89,6 +101,19 @@ export function initSearch(render) {
     render();
   }));
 
+  document.querySelectorAll("[data-filter-link]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    resetDiscovery();
+    viewState.category = "All";
+    viewState.dealsOnly = false;
+    viewState.query = "";
+    viewState.filter = link.dataset.filterLink;
+    document.getElementById("searchInput").value = "";
+    document.querySelectorAll("[data-filter]").forEach(button => button.classList.toggle("active", button.dataset.filter === viewState.filter));
+    render();
+    scrollToProducts();
+  }));
+
   document.getElementById("searchForm").addEventListener("submit", event => {
     event.preventDefault();
     viewState.query = document.getElementById("searchInput").value.trim();
@@ -99,6 +124,28 @@ export function initSearch(render) {
     scrollToProducts();
   });
   document.getElementById("sortSelect").addEventListener("change", render);
+  document.getElementById("priceMax").addEventListener("change", event => {
+    viewState.maxPrice = event.target.value;
+    render();
+  });
+  document.getElementById("ratingFilter").addEventListener("change", event => {
+    viewState.minRating = Number(event.target.value);
+    render();
+  });
+  document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+    viewState.maxPrice = "";
+    viewState.minRating = 0;
+    viewState.category = "All";
+    viewState.filter = "All";
+    viewState.dealsOnly = false;
+    viewState.query = "";
+    resetDiscovery();
+    document.getElementById("searchInput").value = "";
+    document.getElementById("priceMax").value = "";
+    document.getElementById("ratingFilter").value = "0";
+    document.querySelectorAll("[data-filter]").forEach(button => button.classList.toggle("active", button.dataset.filter === "All"));
+    render();
+  });
 
   document.getElementById("dealsBtn").addEventListener("click", () => showDeals(render));
   document.getElementById("showDealsBtn").addEventListener("click", () => showDeals(render));
@@ -109,7 +156,11 @@ export function initSearch(render) {
       viewState.savedOnly = false;
       viewState.category = "All";
       viewState.query = "";
+      viewState.maxPrice = "";
+      viewState.minRating = 0;
       document.getElementById("searchInput").value = "";
+      document.getElementById("priceMax").value = "";
+      document.getElementById("ratingFilter").value = "0";
     } else {
       viewState.category = "All";
       viewState.filter = "All";

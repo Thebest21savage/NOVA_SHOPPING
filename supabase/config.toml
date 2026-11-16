@@ -1,2 +1,6 @@
 [functions.stripe-webhook]
 verify_jwt = false
+
+[functions.nova-shopping-assistant]
+verify_jwt = true
+
