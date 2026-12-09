@@ -49,7 +49,24 @@ export function initAuth(notify) {
     supabase = window.supabase.createClient(window.NOVA_CONFIG.supabaseUrl, window.NOVA_CONFIG.supabaseAnonKey);
   }
 
-  document.getElementById("accountBtn").addEventListener("click", openAccount);
+  document.getElementById("accountBtn").addEventListener("click", () => {
+    try { sessionStorage.setItem("nova-auth-prompt-seen", "1"); } catch (_) {}
+    openAccount();
+  });
+
+  document.querySelectorAll("[data-auth-provider]").forEach(button => {
+    button.addEventListener("click", async () => {
+      const provider = button.dataset.authProvider;
+      if (!supabase) { notify("Social sign-in needs NOVA's Supabase account service to be configured."); return; }
+      button.disabled = true;
+      const {error} = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: window.location.href }
+      });
+      button.disabled = false;
+      if (error) notify(error.message);
+    });
+  });
   document.getElementById("ordersNavBtn").addEventListener("click", () => loadOrders(notify));
   document.getElementById("ordersFooterBtn").addEventListener("click", () => loadOrders(notify));
   const closeAccount = () => {
@@ -100,5 +117,14 @@ export function initAuth(notify) {
   } else {
     refreshAuth();
   }
+
+  // A single gentle account invitation after 30 seconds of browsing per tab session.
+  window.setTimeout(() => {
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem("nova-auth-prompt-seen") === "1"; } catch (_) {}
+    if (currentUser || alreadySeen) return;
+    try { sessionStorage.setItem("nova-auth-prompt-seen", "1"); } catch (_) {}
+    openAccount();
+  }, 30000);
 }
 
