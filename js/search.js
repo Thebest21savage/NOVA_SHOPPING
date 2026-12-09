@@ -16,7 +16,7 @@ function resetDiscovery() {
   viewState.savedOnly = false;
 }
 
-function scrollToProducts() {
+function renderWithTransition(render) {\n  if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {\n    document.startViewTransition(() => render());\n  } else {\n    render();\n  }\n}\n\nfunction scrollToProducts() {
   document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
 }
 
