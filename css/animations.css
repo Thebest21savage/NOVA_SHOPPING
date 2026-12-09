@@ -44,3 +44,55 @@
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+
+
+/* NOVA page and product-grid transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: nova-page-out 180ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: nova-page-in 360ms cubic-bezier(.22,.68,.2,1) both;
+}
+
+#productGrid {
+  view-transition-name: nova-product-grid;
+}
+
+::view-transition-old(nova-product-grid) {
+  animation: nova-grid-out 140ms ease both;
+}
+
+::view-transition-new(nova-product-grid) {
+  animation: nova-grid-in 300ms cubic-bezier(.22,.68,.2,1) both;
+}
+
+@keyframes nova-page-out {
+  to { opacity: 0; transform: translateY(-5px); }
+}
+
+@keyframes nova-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nova-grid-out {
+  to { opacity: 0; transform: translateY(5px) scale(.992); }
+}
+
+@keyframes nova-grid-in {
+  from { opacity: 0; transform: translateY(9px) scale(.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root),
+  ::view-transition-old(nova-product-grid), ::view-transition-new(nova-product-grid) {
+    animation: none !important;
+  }
+}
