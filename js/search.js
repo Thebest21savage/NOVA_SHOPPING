@@ -24,7 +24,7 @@ function renderWithTransition(render) {
   }
 }
 
-\nfunction scrollToProducts() {
+function scrollToProducts() {
   document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
 }
 
