@@ -16,7 +16,15 @@ function resetDiscovery() {
   viewState.savedOnly = false;
 }
 
-function renderWithTransition(render) {\n  if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {\n    document.startViewTransition(() => render());\n  } else {\n    render();\n  }\n}\n\nfunction scrollToProducts() {
+function renderWithTransition(render) {
+  if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(() => render());
+  } else {
+    render();
+  }
+}
+
+\nfunction scrollToProducts() {
   document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
 }
 
@@ -94,6 +102,88 @@ export function initSearch(render) {
   });
 
   document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
+    resetDiscovery();
+    viewState.filter = button.dataset.filter;
+    viewState.dealsOnly = false;
+    document.querySelectorAll("[data-filter]").forEach(item => item.classList.toggle("active", item === button));
+    renderWithTransition(render);
+  }));
+
+  document.querySelectorAll("[data-filter-link]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    resetDiscovery();
+    viewState.category = "All";
+    viewState.dealsOnly = false;
+    viewState.query = "";
+    viewState.filter = link.dataset.filterLink;
+    document.getElementById("searchInput").value = "";
+    document.querySelectorAll("[data-filter]").forEach(button => button.classList.toggle("active", button.dataset.filter === viewState.filter));
+    renderWithTransition(render);
+    scrollToProducts();
+  }));
+
+  document.getElementById("searchForm").addEventListener("submit", event => {
+    event.preventDefault();
+    viewState.query = document.getElementById("searchInput").value.trim();
+    viewState.category = "All";
+    viewState.dealsOnly = false;
+    resetDiscovery();
+    renderWithTransition(render);
+    scrollToProducts();
+  });
+  document.getElementById("sortSelect").addEventListener("change", render);
+  document.getElementById("priceMax").addEventListener("change", event => {
+    viewState.maxPrice = event.target.value;
+    render();
+  });
+  document.getElementById("ratingFilter").addEventListener("change", event => {
+    viewState.minRating = Number(event.target.value);
+    render();
+  });
+  document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+    viewState.maxPrice = "";
+    viewState.minRating = 0;
+    viewState.category = "All";
+    viewState.filter = "All";
+    viewState.dealsOnly = false;
+    viewState.query = "";
+    resetDiscovery();
+    document.getElementById("searchInput").value = "";
+    document.getElementById("priceMax").value = "";
+    document.getElementById("ratingFilter").value = "0";
+    document.querySelectorAll("[data-filter]").forEach(button => button.classList.toggle("active", button.dataset.filter === "All"));
+    render();
+  });
+
+  document.getElementById("dealsBtn").addEventListener("click", () => showDeals(render));
+  document.getElementById("showDealsBtn").addEventListener("click", () => showDeals(render));
+
+  document.getElementById("exploreBtn").addEventListener("click", scrollToProducts);
+  document.getElementById("savedBtn").addEventListener("click", () => {
+    if (viewState.savedOnly) {
+      viewState.savedOnly = false;
+      viewState.category = "All";
+      viewState.query = "";
+      viewState.maxPrice = "";
+      viewState.minRating = 0;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("priceMax").value = "";
+      document.getElementById("ratingFilter").value = "0";
+    } else {
+      viewState.category = "All";
+      viewState.filter = "All";
+      viewState.dealsOnly = false;
+      viewState.discoveryIds = null;
+      viewState.savedOnly = true;
+      viewState.query = "";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll("[data-filter]").forEach(button => button.classList.toggle("active", button.dataset.filter === "All"));
+    }
+    render();
+    scrollToProducts();
+  });
+}
+  document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => {
     resetDiscovery();
     viewState.filter = button.dataset.filter;
     viewState.dealsOnly = false;
