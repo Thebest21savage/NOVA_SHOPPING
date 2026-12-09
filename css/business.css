@@ -71,3 +71,8 @@
 .business-placeholder b{display:block;font-size:12px}.business-placeholder p{margin:7px 0 0;color:#888;font-size:11px;line-height:1.65}
 @media(max-width:800px){.business-shell,.business-detail-shell{width:calc(100% - 30px)}.business-hero{grid-template-columns:1fr;padding:30px 22px}.business-hero-art{min-height:240px}.business-topline .business-nav{gap:11px;font-size:10px}.business-product-card{grid-template-columns:1fr}.business-product-art{min-height:200px}.business-benefit-grid,.business-info-grid{grid-template-columns:1fr 1fr}.business-detail-hero{grid-template-columns:1fr;gap:20px}.business-detail-art{min-height:300px}.business-detail-tabs{top:60px}.business-placeholder-grid{grid-template-columns:1fr}}
 @media(max-width:500px){.business-benefit-grid,.business-info-grid{grid-template-columns:1fr}.business-topline{align-items:flex-start;flex-direction:column}.business-topline .business-nav{flex-wrap:wrap}.business-detail-info h1{font-size:36px}}
+
+/* Header sizing for the Business pages' compact brand bar */
+.business-page .header-shell{grid-template-columns:auto auto minmax(0,1fr) auto;gap:20px}
+@media(max-width:1080px){.business-page .header-shell{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"switcher brand spacer ai";min-height:76px;padding:10px 0}.business-page .nova-switcher{grid-area:switcher}.business-page .brand{grid-area:brand}.business-page .business-header-spacer{grid-area:spacer}.business-page .nova-ai-link{grid-area:ai}}
+@media(max-width:700px){.business-page .header-shell{width:calc(100% - 28px);min-height:70px;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"switcher brand spacer ai";gap:9px}.business-page .business-topline{padding-top:14px}}
