@@ -97,7 +97,7 @@ export function initSearch(render) {
     resetDiscovery();
     document.getElementById("searchInput").value = "";
     document.querySelectorAll("[data-filter]").forEach(button => button.classList.toggle("active", button.dataset.filter === "All"));
-    render();
+    renderWithTransition(render);
     scrollToProducts();
   });
 
