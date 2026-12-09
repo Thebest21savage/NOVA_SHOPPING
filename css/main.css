@@ -28,7 +28,7 @@ img { display: block; max-width: 100%; }
 .announcement { display: flex; min-height: 32px; align-items: center; justify-content: center; gap: 10px; padding: 5px 16px; background: #f1f1f1; color: #525252; font-size: 11px; letter-spacing: .025em; text-align: center; }
 .announcement span { color: var(--brand-black); font-size: 12px; }
 .header { position: sticky; top:0; z-index: 15; border-bottom: 1px solid var(--line); background: #ffffff; }
-.header-shell { display: grid; width: min(100% - 48px, 1380px); min-height: 76px; margin: 0 auto; align-items: center; gap: 20px; grid-template-columns: auto auto minmax(220px, 1fr) auto auto; }
+.header-shell { display: grid; width: min(100% - 48px, 1380px); min-height: 76px; margin: 0 auto; align-items: center; gap: 20px; grid-template-columns: auto auto auto minmax(220px, 1fr) auto auto; }
 .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--black-strong); text-decoration: none; }
 .brand-mark { display: grid; width: 27px; height: 27px; place-items: center; }
 .brand-mark svg { width: 24px; height: 24px; }
@@ -125,7 +125,8 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 1080px) {
   :root { --header-stick-height:98px; }
-  .header-shell { min-height: 98px; padding: 12px 0; gap: 7px 14px; grid-template-areas: "brand categories ai actions" "search search search search"; grid-template-columns: auto auto 1fr auto; }
+  .header-shell { min-height: 98px; padding: 12px 0; gap: 7px 14px; grid-template-areas: "switcher brand categories ai actions" "search search search search search"; grid-template-columns: auto auto auto 1fr auto; }
+  .nova-switcher { grid-area: switcher; }
   .brand { grid-area: brand; }
   .categories-button { grid-area: categories; }
   .search { grid-area: search; }
@@ -149,7 +150,7 @@ img { display: block; max-width: 100%; }
   html { scroll-padding-top: 80px; }
   .announcement { min-height: 29px; font-size: 9px; }
   .header-shell, .nav { width: calc(100% - 28px); }
-  .header-shell { min-height: 111px; gap: 7px 9px; grid-template-areas: "brand ai actions" "categories search search"; grid-template-columns: auto auto 1fr; }
+  .header-shell { min-height: 111px; gap: 7px 9px; grid-template-areas: "switcher brand ai actions" "categories search search search"; grid-template-columns: auto auto auto 1fr; }
   .brand { grid-area: brand; }
   .brand-word { font-size: 19px; }
   .brand-mark { width: 22px; height: 22px; }
